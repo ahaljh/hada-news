@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Hada News",
+  "version": "1.0.0",
+  "description": "Hacker News를 편하게 보여 주는 기능을 제공합니다.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://news.hada.io/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://news.hada.io/", 
+        "*://news.hada.io/?*", 
+        "*://news.hada.io/new*",
+        "*://news.hada.io/comments*",
+        "*://news.hada.io/past*",
+        "*://news.hada.io/ask*",
+        "*://news.hada.io/show*",
+        "*://news.hada.io/plus*",
+        "*://news.hada.io/weekly*",
+        "*://news.hada.io/write*"
+      ],
+      "js": ["scripts/shortcut_topmenu.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["*://news.hada.io/past*", "*://news.hada.io/new*"],
+      "js": ["scripts/show_onepage.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://news.hada.io/",
+        "*://news.hada.io/?*",
+        "*://news.hada.io/show*", 
+        "*://news.hada.io/plus*", 
+        "*://news.hada.io/weekly*"
+      ],
+      "js": ["scripts/shortcut_movepage.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["*://news.hada.io/past*"],
+      "js": ["scripts/shortcut_moveday.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png",
+      "48": "images/icon-48.png",
+      "128": "images/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  }
+} 
